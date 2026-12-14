@@ -1,0 +1,22 @@
+# Dependencias
+node_modules/
+
+# Archivos de entorno (secretos)
+.env
+.env.*
+!.env.example
+
+# Build
+dist/
+build/
+.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
