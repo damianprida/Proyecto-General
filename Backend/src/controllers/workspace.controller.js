@@ -5,7 +5,6 @@ import { validarStringRequerido } from "../utils/validation.utils.js"
 
 class WorkspaceController {
     constructor() {
-        // Se ata al objeto para que el router pueda pasarlo como callback
         this.crearEspacio = this.crearEspacio.bind(this)
     }
 

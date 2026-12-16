@@ -30,15 +30,12 @@ export default function RegisterScreen() {
         }
     }
 
-
     function handleSubmitRegister (event){
 
-        //Los formularios por defecto recargan la pagina al enviarse
         event.preventDefault()
 
         registerUser()
     }
-    console.log(formState)
     return (
         <div>
             <h1>Registrate en nuestra app</h1>
@@ -73,7 +70,18 @@ export default function RegisterScreen() {
                         onChange={onChangeInput}
                     />
                 </div>
-                <button type='submit'>Registrarse</button>
+                {
+                    response && !loading && <span>Registrado exitosamente!</span>
+                }
+                {
+                    error && !loading && <span>Error: {error}</span>
+                }
+                {
+                    loading 
+                    ? <button disabled>Cargando</button>
+                    : <button type='submit'>Registrarme</button>
+                }
+                
             </form>
         </div>
     )

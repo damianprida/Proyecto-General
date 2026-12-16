@@ -10,7 +10,6 @@ import { validarObjectId, validarStringRequerido } from "../utils/validation.uti
 
 class ProductController {
     constructor() {
-        // Se atan al objeto para que el router pueda pasarlos como callbacks
         this.listarProductos = this.listarProductos.bind(this)
         this.crearProducto = this.crearProducto.bind(this)
         this.obtenerProducto = this.obtenerProducto.bind(this)

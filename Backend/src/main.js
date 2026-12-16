@@ -34,7 +34,6 @@ app.use((request, response) => {
 })
 
 
-// Manejador global de errores: SIEMPRE el ultimo, despues de todas las rutas
 app.use(errorMiddleware)
 
 

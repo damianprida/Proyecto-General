@@ -9,7 +9,6 @@ productsRouter.get(
     productController.listarProductos
 )
 
-// Requiere estar autenticado: el controller usa request.user.nombre
 productsRouter.post(
     '/',
     authMiddleware,

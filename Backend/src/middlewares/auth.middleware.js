@@ -15,7 +15,6 @@ function authMiddleware (request, response, next){
             })
         }
     
-        //authorization_header = 'Bearer jwqpnjsadsadnsaodasd.sadsadasdmas.sada'
         const access_token = authorization_header.split(' ')[1]
     
         if(!access_token){
@@ -26,24 +25,18 @@ function authMiddleware (request, response, next){
         }
     
     
-        //Verificamos el token
-        //Verificamos que la firma del token sea igual a la clave secreta de nuestro server, si son igual significa que lo emitimos nosotros
-        //Si el verify falla lanza un error, nosotros manejamos eso en el catch
         const datos_sesion = jwt.verify(access_token, ENVIRONMENT.JWT_SECRET_KEY)
         
-        //Guardamos los datos de sesion en la misma request
         request.user = datos_sesion
-
-        //Te lleva al siguiente controlador
         next()
     }
     catch(error){
         if(
-            error instanceof jwt.JsonWebTokenError  //Token invalido
+            error instanceof jwt.JsonWebTokenError  
             || 
-            error instanceof jwt.TokenExpiredError //Token expirado
+            error instanceof jwt.TokenExpiredError 
             || 
-            error instanceof jwt.NotBeforeError //Token con fecha invalida
+            error instanceof jwt.NotBeforeError 
         ){
             return response.status(401).json({
                 ok: false,

@@ -1,6 +1,5 @@
 class StatusController {
     constructor() {
-        // Se atan al objeto para que el router pueda pasarlos como callbacks
         this.ping = this.ping.bind(this)
         this.getStatus = this.getStatus.bind(this)
     }
