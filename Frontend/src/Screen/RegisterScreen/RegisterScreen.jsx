@@ -1,41 +1,40 @@
-import React, { useState } from 'react'
+import { useEffect } from 'react'
 import useForm from '../../hooks/useForm.jsx'
 import { register } from '../../services/authService.js'
+import useRequest from '../../hooks/useRequest.jsx'
+import { useNavigate } from 'react-router'
 
 export default function RegisterScreen() {
+    const navigate = useNavigate()
     const {formState, onChangeInput} = useForm({
         name: '',
         email: '',
         password: ''
     })
 
-    const [loading, setLoading] = useState(false)
-    const [response, setResponse] = useState(null)
-    const [error, setError] = useState(null)
-
-        async function registerUser (){
-        try{
-            setLoading(true)
-            const data = await register(formState.name, formState.email, formState.password)
-            if(!data.ok){
-                throw new Error(data.message)
-            }
-            setResponse(data)
-        }
-        catch(error){
-            setError(error.message)
-        }
-        finally{
-            setLoading(false)
-        }
-    }
+    const {loading, response, error, sendRequest} = useRequest()
 
     function handleSubmitRegister (event){
-
         event.preventDefault()
 
-        registerUser()
+        sendRequest(
+            () => {
+                return register(formState.name, formState.email, formState.password)
+            }
+        )
     }
+    // El timer vive en un useEffect: se crea una sola vez por respuesta
+    // y se limpia si el componente se desmonta antes de tiempo
+    useEffect(() => {
+        if (!response || !response.ok) return
+
+        const timer = setTimeout(() => {
+            navigate('/login')
+        }, 2000)
+
+        return () => clearTimeout(timer)
+    }, [response, navigate])
+
     return (
         <div>
             <h1>Registrate en nuestra app</h1>

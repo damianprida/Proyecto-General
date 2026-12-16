@@ -1,38 +1,33 @@
-import React, { useState } from 'react'
+import { useEffect } from 'react'
+import { useNavigate } from 'react-router'
 import { login } from '../../services/authService'
 import useForm from '../../hooks/useForm'
+import useRequest from '../../hooks/useRequest'
+import useAuth from '../../hooks/useAuth'
 
 export default function LoginScreen() {
     const { formState, onChangeInput } = useForm({
         email: '',
         password: ''
     })
-    const [loading, setLoading] = useState(false)
-    const [response, setResponse] = useState(null)
-    const [error, setError] = useState(null)
-    console.log(formState)
-    async function loginUser() {
-        try {
-            setLoading(true)
-            const data = await login(formState.email, formState.password)
-            if (!data.ok) {
-                throw new Error(data.message)
-            }
-            setResponse(data)
-            setError(null)
-        }
-        catch (error) {
-            setError(error.message)
-            setResponse(null)
-        }
-        finally {
-            setLoading(false)
-        }
-    }
+
+    const { loading, response, error, sendRequest } = useRequest()
+    const { iniciarSesion } = useAuth()
+    const navigate = useNavigate()
+
     function handleSubmit(event) {
         event.preventDefault()
-        loginUser()
+        sendRequest(() => login(formState.email, formState.password))
     }
+
+    // Cuando el backend responde con ok, guardamos el token y vamos al home
+    useEffect(() => {
+        if (!response || !response.ok) return
+
+        iniciarSesion(response.data.access_token)
+        navigate('/home', { replace: true })
+    }, [response, iniciarSesion, navigate])
+
     return (
         <div>
             <h1>Iniciar Sesión</h1>
@@ -54,7 +49,7 @@ export default function LoginScreen() {
                         id='password'
                         name='password'
                         value={formState.password}
-                        onChange={onChangeInput} 
+                        onChange={onChangeInput}
                     />
                 </div>
                 {

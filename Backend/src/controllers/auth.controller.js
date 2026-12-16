@@ -45,7 +45,8 @@ class AuthController {
                 email: emailNormalizado,
                 id: usuarioCreado._id
             },
-            ENVIRONMENT.JWT_SECRET_KEY
+            ENVIRONMENT.JWT_SECRET_KEY,
+            { expiresIn: '24h' }
         )
 
         mailerTransport.sendMail({
@@ -107,7 +108,8 @@ class AuthController {
 
         const access_token = jwt.sign(
             datos_sesion,
-            ENVIRONMENT.JWT_SECRET_KEY
+            ENVIRONMENT.JWT_SECRET_KEY,
+            { expiresIn: '1h' }
         )
 
         return response.status(200).json({
