@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate, Link } from 'react-router'
 import { login } from '../../services/authService'
 import useForm from '../../hooks/useForm'
 import useRequest from '../../hooks/useRequest'
 import useAuth from '../../hooks/useAuth'
+import SlackLogo from '../../Components/SlackLogo.jsx'
+import './LoginScreen.css'
 
 export default function LoginScreen() {
     const { formState, onChangeInput } = useForm({
@@ -29,41 +31,73 @@ export default function LoginScreen() {
     }, [response, iniciarSesion, navigate])
 
     return (
-        <div>
-            <h1>Iniciar Sesión</h1>
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <label htmlFor="email">Ingrese su email: </label>
-                    <input
-                        type="email"
-                        id='email'
-                        name='email'
-                        value={formState.email}
-                        onChange={onChangeInput}
-                    />
-                </div>
-                <div>
-                    <label htmlFor="password">Ingrese su contraseña: </label>
-                    <input
-                        type="password"
-                        id='password'
-                        name='password'
-                        value={formState.password}
-                        onChange={onChangeInput}
-                    />
-                </div>
-                {
-                    response && !loading && <span>Inicio de sesion exitoso</span>
-                }
-                {
-                    error && !loading && <span>Error: {error}</span>
-                }
-                {
-                    loading
-                        ? <button disabled>Cargando</button>
-                        : <button type='submit'>Iniciar Sesión</button>
-                }
-            </form>
+        <div className='auth-screen'>
+            <header className='auth-brand'>
+                <SlackLogo className='auth-logo' />
+                <span className='auth-wordmark'>Slack</span>
+            </header>
+
+            <main className='auth-card'>
+                <h1 className='auth-title'>Inicia sesión</h1>
+                <p className='auth-subtitle'>
+                    Ingresa tu correo electrónico y tu contraseña para continuar.
+                </p>
+
+                <form className='auth-form' onSubmit={handleSubmit}>
+                    <div className='auth-field'>
+                        <label className='auth-label' htmlFor="email">Correo electrónico</label>
+                        <input
+                            className='auth-input'
+                            type="email"
+                            id='email'
+                            name='email'
+                            placeholder='ana@empresa.com'
+                            autoComplete='email'
+                            required
+                            value={formState.email}
+                            onChange={onChangeInput}
+                        />
+                        <span className='auth-hint'>
+                            Usa el correo con el que te registraste.
+                        </span>
+                    </div>
+                    <div className='auth-field'>
+                        <label className='auth-label' htmlFor="password">Contraseña</label>
+                        <input
+                            className='auth-input'
+                            type="password"
+                            id='password'
+                            name='password'
+                            placeholder='••••••••'
+                            autoComplete='current-password'
+                            required
+                            value={formState.password}
+                            onChange={onChangeInput}
+                        />
+                    </div>
+                    {
+                        response && !loading &&
+                        <span className='auth-alert auth-alert--success'>
+                            ¡Listo! Te llevamos a tu espacio de trabajo…
+                        </span>
+                    }
+                    {
+                        error && !loading &&
+                        <span className='auth-alert auth-alert--error'>
+                            Error: {error}
+                        </span>
+                    }
+                    {
+                        loading
+                            ? <button className='auth-button' disabled>Iniciando sesión…</button>
+                            : <button className='auth-button' type='submit'>Iniciar sesión</button>
+                    }
+                </form>
+
+                <p className='auth-footer'>
+                    ¿Aún no tienes cuenta? <Link className='auth-link' to="/register">Regístrate</Link>
+                </p>
+            </main>
         </div>
     )
 }

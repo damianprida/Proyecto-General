@@ -1,0 +1,156 @@
+
+.home-screen {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg);
+}
+
+/* ---------- Header ---------- */
+
+.home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--color-border-soft);
+}
+
+.home-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-logo {
+    width: 28px;
+    height: 28px;
+}
+
+.home-wordmark {
+    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.02em;
+    color: var(--color-primary-hover);
+}
+
+/* Botón secundario (cerrar sesión) */
+.home-logout {
+    height: 40px;
+    padding: 0 16px;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-text);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-logout:hover {
+    background-color: var(--color-bg-soft);
+}
+
+.home-logout:active {
+    transform: translateY(1px);
+}
+
+.home-logout:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 6px var(--color-focus-ring);
+}
+
+/* ---------- Tarjeta de bienvenida ---------- */
+
+.home-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+}
+
+.home-card {
+    width: 100%;
+    max-width: 560px;
+    padding: 32px;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+.home-title {
+    font-size: 32px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: var(--color-text);
+    text-wrap: balance;
+}
+
+.home-subtitle {
+    margin-top: 8px;
+    font-size: var(--font-size-md);
+    color: var(--color-text-muted);
+}
+
+/* ---------- Datos de la sesión ---------- */
+
+.home-info {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border-soft);
+}
+
+.home-info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.home-info-label {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+}
+
+.home-info-value {
+    margin: 0;
+    font-size: 16px;
+    color: var(--color-text);
+    word-break: break-word;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+    .home-header {
+        padding: 12px 16px;
+    }
+
+    .home-main {
+        padding: 24px 16px;
+    }
+
+    .home-card {
+        padding: 24px;
+    }
+
+    .home-title {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-logout {
+        transition: none;
+    }
+}

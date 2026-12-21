@@ -1,6 +1,6 @@
 import ENVIRONMENT from "../config/environment.config.js"
-import mailerTransport from "../config/mailer.config.js"
 import { buscarUsuarioPorEmail, crearUsuario, actualizarUsuarioPorId } from "../repository/user.repository.js"
+import { enviarEmailDeVerificacion } from "../services/auth.service.js"
 import ServerError from "../utils/serverError.utils.js"
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
@@ -11,6 +11,7 @@ class AuthController {
         this.register = this.register.bind(this)
         this.login = this.login.bind(this)
         this.verifyEmail = this.verifyEmail.bind(this)
+        this.resendVerificationEmail = this.resendVerificationEmail.bind(this)
     }
 
     async register(request, response) {
@@ -40,24 +41,8 @@ class AuthController {
         const contraseniaEncriptada = await bcrypt.hash(password, 12)
         const usuarioCreado = await crearUsuario(nombreNormalizado, emailNormalizado, contraseniaEncriptada)
 
-        const token_de_verificacion = jwt.sign(
-            {
-                email: emailNormalizado,
-                id: usuarioCreado._id
-            },
-            ENVIRONMENT.JWT_SECRET_KEY,
-            { expiresIn: '24h' }
-        )
-
-        mailerTransport.sendMail({
-            to: email,
-            from: ENVIRONMENT.GMAIL_USERNAME,
-            subject: 'Verifica tu correo electronico',
-            html: `
-                <h1>Verifica tu correo electronico</h1>
-                <a href='${ENVIRONMENT.URL_BACKEND}/api/auth/verify-email/${token_de_verificacion}'>Click aqui</a>
-            `
-        }).catch(error => {
+        // El envio no bloquea la respuesta: si falla, el usuario igual queda creado
+        enviarEmailDeVerificacion(usuarioCreado).catch(error => {
             console.log("ERROR AL ENVIAR EL MAIL DE VERIFICACION", error.message)
         })
 
@@ -143,6 +128,36 @@ class AuthController {
         return response.status(200).json({
             ok: true,
             message: "Email verificado correctamente"
+        })
+    }
+
+    /* Reenvia el mail de verificacion a un usuario que todavía no verifico su correo.
+        Si el email no existe o ya esta verificado, responde exactamente lo mismo
+       para no revelar si esa direccion esta registrada en la plataforma */
+    async resendVerificationEmail(request, response) {
+        const { email } = request.body || {}
+
+        if (!validarStringRequerido(email)) {
+            throw new ServerError("El campo email es requerido", 400)
+        }
+        if (!validarEmail(email)) {
+            throw new ServerError("El campo email debe tener un formato valido", 400)
+        }
+
+        const emailNormalizado = email.trim().toLowerCase()
+        const usuario = await buscarUsuarioPorEmail(emailNormalizado)
+
+        if (usuario && !usuario.email_verificado) {
+            // El envio no bloquea la respuesta: el usuario recibe el mismo mensaje
+            // aunque el mailero falle
+            await enviarEmailDeVerificacion(usuario).catch(error => {
+                console.log("ERROR AL ENVIAR EL MAIL DE VERIFICACION", error.message)
+            })
+        }
+
+        return response.status(200).json({
+            ok: true,
+            message: "Te enviaremos un correo electronico con los pasos para verificar tu cuenta"
         })
     }
 }

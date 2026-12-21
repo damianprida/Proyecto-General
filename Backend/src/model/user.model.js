@@ -18,6 +18,10 @@ const userSchema = new mongoose.Schema({
         type: Boolean,
         default: false
     },
+    token_verificacion: {
+        type: String,
+        default: null
+    },
     fecha_creacion: { 
         type: Date, 
         default: Date.now 
