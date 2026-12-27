@@ -313,6 +313,14 @@ a:hover {
     text-decoration: none;
 }
 
+/* Link de recuperacion de contraseña: queda centrado y pegado
+   al boton, dentro del grid de .auth-form (que ya tiene gap) */
+.auth-footer--link {
+    margin-top: -6px;
+    text-align: center;
+    font-size: 14px;
+}
+
 .auth-link:hover {
     color: var(--color-link-hover);
     text-decoration: underline;

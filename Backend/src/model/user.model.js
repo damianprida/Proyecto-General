@@ -22,6 +22,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         default: null
     },
+    token_recuperacion: {
+        type: String,
+        default: null
+    },
     fecha_creacion: { 
         type: Date, 
         default: Date.now 

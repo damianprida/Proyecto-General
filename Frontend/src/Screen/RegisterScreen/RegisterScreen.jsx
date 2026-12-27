@@ -4,6 +4,7 @@ import { register } from '../../services/authService.js'
 import useRequest from '../../hooks/useRequest.jsx'
 import { useNavigate, Link } from 'react-router'
 import SlackLogo from '../../Components/SlackLogo.jsx'
+import PasswordInput from '../../Components/PasswordInput.jsx'
 import './RegisterScreen.css'
 
 export default function RegisterScreen() {
@@ -84,12 +85,9 @@ export default function RegisterScreen() {
                     </div>
                     <div className='auth-field'>
                         <label className='auth-label' htmlFor="password">Contraseña</label>
-                        <input
-                            className='auth-input'
-                            type="password"
+                        <PasswordInput
                             id='password'
                             name='password'
-                            placeholder='••••••••'
                             autoComplete='new-password'
                             required
                             value={formState.password}

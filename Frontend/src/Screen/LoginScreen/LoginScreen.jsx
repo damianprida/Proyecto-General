@@ -5,6 +5,7 @@ import useForm from '../../hooks/useForm'
 import useRequest from '../../hooks/useRequest'
 import useAuth from '../../hooks/useAuth'
 import SlackLogo from '../../Components/SlackLogo.jsx'
+import PasswordInput from '../../Components/PasswordInput.jsx'
 import './LoginScreen.css'
 
 export default function LoginScreen() {
@@ -63,12 +64,9 @@ export default function LoginScreen() {
                     </div>
                     <div className='auth-field'>
                         <label className='auth-label' htmlFor="password">Contraseña</label>
-                        <input
-                            className='auth-input'
-                            type="password"
+                        <PasswordInput
                             id='password'
                             name='password'
-                            placeholder='••••••••'
                             autoComplete='current-password'
                             required
                             value={formState.password}
@@ -92,10 +90,18 @@ export default function LoginScreen() {
                             ? <button className='auth-button' disabled>Iniciando sesión…</button>
                             : <button className='auth-button' type='submit'>Iniciar sesión</button>
                     }
+
+                    <p className='auth-footer auth-footer--link'>
+                        <Link className='auth-link' to="/forgot-password">¿Has olvidado tu contraseña?</Link>
+                    </p>
                 </form>
 
                 <p className='auth-footer'>
                     ¿Aún no tienes cuenta? <Link className='auth-link' to="/register">Regístrate</Link>
+                </p>
+
+                <p className='auth-footer'>
+                    ¿Aún no pudiste validar tu correo electrónico? <Link className='auth-link' to="/resend-verification-email">Reenviar correo de verificación</Link>
                 </p>
             </main>
         </div>

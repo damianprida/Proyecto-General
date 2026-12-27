@@ -1,6 +1,6 @@
 import ENVIRONMENT from "../config/environment.config.js"
-import { buscarUsuarioPorEmail, crearUsuario, actualizarUsuarioPorId } from "../repository/user.repository.js"
-import { enviarEmailDeVerificacion } from "../services/auth.service.js"
+import { buscarUsuarioPorEmail, buscarUsuarioPorId, crearUsuario, actualizarUsuarioPorId } from "../repository/user.repository.js"
+import { enviarEmailDeVerificacion, enviarEmailDeRecuperacion } from "../services/auth.service.js"
 import ServerError from "../utils/serverError.utils.js"
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
@@ -12,6 +12,8 @@ class AuthController {
         this.login = this.login.bind(this)
         this.verifyEmail = this.verifyEmail.bind(this)
         this.resendVerificationEmail = this.resendVerificationEmail.bind(this)
+        this.forgotPassword = this.forgotPassword.bind(this)
+        this.resetPassword = this.resetPassword.bind(this)
     }
 
     async register(request, response) {
@@ -158,6 +160,88 @@ class AuthController {
         return response.status(200).json({
             ok: true,
             message: "Te enviaremos un correo electronico con los pasos para verificar tu cuenta"
+        })
+    }
+
+    /* Recupero de contraseña paso 1: recibe el mail, valida y manda el
+       correo con el enlace para crear una contraseña nueva.
+       Siempre responde 200 con el mismo mensaje, exista o no ese mail
+       en la base, para no revelar que direcciones estan registradas */
+    async forgotPassword(request, response) {
+        const { email } = request.body || {}
+
+        if (!validarStringRequerido(email)) {
+            throw new ServerError("El campo email es requerido", 400)
+        }
+        if (!validarEmail(email)) {
+            throw new ServerError("El campo email debe tener un formato valido", 400)
+        }
+
+        const emailNormalizado = email.trim().toLowerCase()
+        const usuario = await buscarUsuarioPorEmail(emailNormalizado)
+
+        if (usuario) {
+            // El envio no bloquea la respuesta: el usuario recibe el mismo
+            // mensaje aunque el mailero falle
+            await enviarEmailDeRecuperacion(usuario).catch(error => {
+                console.log("ERROR AL ENVIAR EL MAIL DE RECUPERACION", error.message)
+            })
+        }
+
+        return response.status(200).json({
+            ok: true,
+            message: "Si ese correo está registrado, te enviaremos un enlace para restablecer tu contraseña"
+        })
+    }
+
+    /* Recupero de contraseña paso 2: recibe el token de la URL y la
+       contraseña nueva en el body, y actualiza el password del usuario */
+    async resetPassword(request, response) {
+        const { resetToken } = request.params
+        const { password } = request.body || {}
+
+        if (!validarStringRequerido(password)) {
+            throw new ServerError("El campo password es requerido", 400)
+        }
+        if (password.trim().length < 8) {
+            throw new ServerError("La contraseña debe tener al menos 8 caracteres", 400)
+        }
+
+        // jwt.verify valida la firma y el vencimiento (lanza si expiró)
+        let datos_recuperacion
+        try {
+            datos_recuperacion = jwt.verify(resetToken, ENVIRONMENT.JWT_SECRET_KEY)
+        } catch {
+            throw new ServerError("El enlace de recuperación es inválido o expiró", 400)
+        }
+
+        // Un token de verificacion de correo no sirve para cambiar la contraseña
+        if (datos_recuperacion.tipo !== "recuperacion") {
+            throw new ServerError("El enlace de recuperación es inválido", 400)
+        }
+
+        const usuario = await buscarUsuarioPorId(datos_recuperacion.id)
+        if (!usuario) {
+            throw new ServerError("Usuario no encontrado", 404)
+        }
+
+        // Uso unico: el token tiene que seguir siendo el vigente en el usuario
+        // (jwt.verify solo chequea firma y vencimiento, no si ya se uso)
+        if (!usuario.token_recuperacion || usuario.token_recuperacion !== resetToken) {
+            throw new ServerError("El enlace de recuperación ya fue usado o no es válido", 400)
+        }
+
+        const contraseniaEncriptada = await bcrypt.hash(password, 12)
+
+        // Se limpia el token: el enlace solo puede usarse una vez
+        await actualizarUsuarioPorId(usuario._id, {
+            password: contraseniaEncriptada,
+            token_recuperacion: null
+        })
+
+        return response.status(200).json({
+            ok: true,
+            message: "Contraseña actualizada correctamente"
         })
     }
 }

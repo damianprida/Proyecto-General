@@ -53,3 +53,54 @@ export async function login (email, password){
         }
     )
 }
+
+export async function resendVerificationEmail (email){
+    return pedirJSON(
+        '/api/auth/resend-verification-email',
+        {
+            method: 'POST',
+            body: JSON.stringify({
+                email: email
+            }),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        }
+    )
+}
+
+export async function verifyEmail (verificationToken){
+    return pedirJSON(
+        `/api/auth/verify-email/${encodeURIComponent(verificationToken)}`
+    )
+}
+
+export async function forgotPassword (email){
+    return pedirJSON(
+        '/api/auth/forgot-password',
+        {
+            method: 'POST',
+            body: JSON.stringify({
+                email: email
+            }),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        }
+    )
+}
+
+export async function resetPassword (resetToken, password){
+    return pedirJSON(
+        `/api/auth/reset-password/${encodeURIComponent(resetToken)}`,
+        {
+            method: 'POST',
+            body: JSON.stringify({
+                password: password
+            }),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        }
+    )
+}

@@ -1,0 +1,13 @@
+/* =========================================================
+    EmailVerifiedScreen — estilos propios de esta pantalla
+
+    El layout, la tipografía, los alerts y los links son
+    compartidos con LoginScreen / ResendVerificationEmailScreen
+    y viven en src/index.css como clases .auth-*.
+
+    Cualquier regla exclusiva de esta pantalla va acá.
+   ========================================================= */
+
+.email-verified__loading {
+    text-align: center;
+}
