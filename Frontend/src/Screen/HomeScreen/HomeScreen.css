@@ -1,27 +1,49 @@
+/* =========================================================
+   Home — inspirado en la landing de Slack (home-slack.png)
+   Fondo aubergine #481a54 con curva inferior y contenido blanco
+   ========================================================= */
 
 .home-screen {
+    position: relative;
+    isolation: isolate;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    background-color: var(--color-primary);
+    background-color: #ffffff;
 }
 
-/* ---------- Header ---------- */
+/* Banda aubergine superior con la curva inferior tipo Slack */
+.home-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 465px;
+    background-color: #481a54;
+    clip-path: ellipse(80% 100% at 50% 0%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ---------- Header (sobre el aubergine) ---------- */
 
 .home-header {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 16px 24px;
-    background-color: var(--color-bg);
-    border-bottom: 1px solid var(--color-border-soft);
+    padding: 18px max(24px, calc((100% - 880px) / 2));
+    background-color: transparent;
+    border-bottom: 0;
 }
 
 .home-brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .home-logo {
@@ -30,45 +52,51 @@
 }
 
 .home-wordmark {
-    font-size: 20px;
+    font-size: 28px;
     font-weight: var(--font-weight-bold);
-    letter-spacing: -0.02em;
-    color: var(--color-primary-hover);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-transform: lowercase;
+    color: #ffffff;
 }
 
 .home-header-actions {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
     min-width: 0;
 }
 
 .home-user-name {
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-bold);
-    color: var(--color-text);
+    color: rgba(255, 255, 255, 0.92);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-/* Botón secundario (cerrar sesión) */
+/* Botón secundario (cerrar sesión), estilo contorno claro como en Slack */
 .home-logout {
     flex-shrink: 0;
     height: 40px;
-    padding: 0 16px;
-    background-color: var(--color-bg);
-    border: 1px solid var(--color-text);
-    border-radius: var(--radius);
-    color: var(--color-text);
-    font-size: var(--font-size-sm);
+    padding: 0 20px;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 13px;
     font-weight: var(--font-weight-bold);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .home-logout:hover {
-    background-color: var(--color-bg-soft);
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #481a54;
 }
 
 .home-logout:active {
@@ -77,38 +105,42 @@
 
 .home-logout:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 6px var(--color-focus-ring);
+    box-shadow: 0 0 0 2px #481a54, 0 0 0 4px #ffffff;
 }
 
-/* ---------- Saludo (banda aubergine) ---------- */
+/* ---------- Saludo ---------- */
 
 .home-hero {
-    padding: 64px 24px 72px;
+    position: relative;
+    z-index: 1;
+    padding: 76px 24px 44px;
     text-align: center;
-    color: var(--color-text-on-primary);
-    /* curva inferior tipo Slack */
-    border-bottom-left-radius: 60% 64px;
+    color: #ffffff;
 }
 
 .home-hero-title {
-    font-size: 44px;
+    font-size: 42px;
     font-weight: var(--font-weight-bold);
-    line-height: 1.15;
-    letter-spacing: -0.5px;
-    color: var(--color-text-on-primary);
+    line-height: 1.25;
+    letter-spacing: -0.4px;
+    color: #ffffff;
 }
 
 .home-hero-subtitle {
     margin-top: 12px;
-    font-size: var(--font-size-lg);
-    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    color: #ffffff;
 }
 
 /* ---------- Sección de espacios ---------- */
 
 .home-main {
+    position: relative;
+    z-index: 1;
     flex: 1;
-    padding: 8px 24px 64px;
+    padding: 0 24px 64px;
 }
 
 .home-workspaces {
@@ -120,59 +152,69 @@
 .home-section-title {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin: 0 0 16px;
-    font-size: var(--font-size-lg);
+    gap: 8px;
+    margin: 0 0 14px;
+    font-size: 15px;
     font-weight: var(--font-weight-bold);
-    color: var(--color-text-on-primary);
+    line-height: 22px;
+    color: #ffffff;
 }
 
 .home-section-icon {
-    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
     line-height: 1;
 }
 
 /* Tarjeta blanca con la lista */
 
 .home-card {
-    background-color: var(--color-bg);
-    border: 1px solid var(--color-border-soft);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.14);
     overflow: hidden;
+}
+
+.home-card-tabbar {
+    padding: 0 15px;
+    border-bottom: 1px solid #e4e4e4;
 }
 
 .home-card-tab {
     display: inline-block;
-    margin: 12px 0 0;
-    padding: 8px 20px;
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-text);
-    border-bottom: 2px solid var(--color-primary);
+    margin-bottom: -1px;
+    padding: 13px 19px 10px;
+    font-size: 15px;
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+    color: #1d1c1d;
+    border-bottom: 2px solid #611f69;
 }
 
 .home-card-body {
-    padding: 8px 0;
+    padding: 0 0 8px;
 }
 
 .home-ready {
-    padding: 8px 20px;
-    font-size: var(--font-size-sm);
-    color: var(--color-text-muted);
-    border-bottom: 1px solid var(--color-border-soft);
+    padding: 12px 28px 6px;
+    font-size: 13px;
+    font-weight: var(--font-weight-medium);
+    color: #616061;
 }
 
 .home-empty {
-    padding: 24px 20px;
-    font-size: var(--font-size-md);
-    color: var(--color-text-muted);
+    padding: 32px 28px;
+    font-size: 14px;
+    color: #616061;
     text-align: center;
 }
 
 .home-error {
-    padding: 24px 20px;
-    font-size: var(--font-size-md);
+    padding: 32px 28px;
+    font-size: 14px;
     color: var(--color-error);
     text-align: center;
 }
@@ -182,34 +224,31 @@
 .home-list {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0 15px;
 }
 
 .home-workspace {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 13px;
     width: 100%;
-    padding: 12px 20px;
+    padding: 11px 12px 11px 8px;
     background: transparent;
     border: 0;
-    border-bottom: 1px solid var(--color-border-soft);
+    border-radius: 8px;
     text-align: left;
     cursor: pointer;
     transition: background-color 0.15s ease;
 }
 
-.home-list li:last-child .home-workspace {
-    border-bottom: 0;
-}
-
 .home-workspace:hover {
-    background-color: var(--color-bg-soft);
+    background-color: #f4f4f4;
 }
 
 .home-workspace:focus-visible {
     outline: none;
-    box-shadow: inset 0 0 0 2px var(--color-primary);
+    background-color: #f4f4f4;
+    box-shadow: inset 0 0 0 2px #1264a3;
 }
 
 .home-workspace-icon {
@@ -217,11 +256,11 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-md);
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
     color: #ffffff;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: var(--font-weight-bold);
 }
 
@@ -233,49 +272,70 @@
 }
 
 .home-workspace-name {
-    font-size: var(--font-size-md);
+    font-size: 15px;
     font-weight: var(--font-weight-bold);
-    color: var(--color-text);
+    line-height: 1.35;
+    color: #1d1c1d;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+}
+
+.home-workspace-members {
+    font-size: 13px;
+    line-height: 1.35;
+    color: #616061;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.home-workspace-members {
-    font-size: var(--font-size-xs);
-    color: var(--color-text-muted);
-}
-
 .home-workspace-role {
     font-weight: var(--font-weight-bold);
-    color: var(--color-primary);
+    color: #1264a3;
     text-transform: capitalize;
 }
 
 .home-workspace-action {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-left: auto;
-    font-size: var(--font-size-md);
+    padding-left: 12px;
+    font-size: 14px;
     font-weight: var(--font-weight-bold);
     color: #1264a3;
 }
 
-/* "Iniciar" siempre visible, se resalta al pasar el mouse */
+/* "Iniciar" aparece al pasar el mouse o enfocar; el espacio se reserva
+   para que la flecha quede siempre alineada a la derecha */
 .home-workspace-start {
-    color: var(--color-text-muted);
-    transition: color 0.15s ease;
+    color: #1264a3;
+    opacity: 0;
+    transition: opacity 0.15s ease;
 }
 
 .home-workspace:hover .home-workspace-start,
 .home-workspace:focus-visible .home-workspace-start {
+    opacity: 1;
+}
+
+.home-workspace:hover .home-workspace-name,
+.home-workspace:focus-visible .home-workspace-name {
     color: #1264a3;
 }
 
 .home-workspace-arrow {
-    font-size: 18px;
+    font-size: 22px;
     line-height: 1;
+    color: #1d1c1d;
+    transition: color 0.15s ease;
+}
+
+.home-workspace:hover .home-workspace-arrow,
+.home-workspace:focus-visible .home-workspace-arrow {
+    color: #1264a3;
 }
 
 /* Pie de la tarjeta */
@@ -284,8 +344,8 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 16px 20px;
-    border-top: 1px solid var(--color-border-soft);
+    padding: 20px 26px 22px;
+    border-top: 1px solid #e4e4e4;
 }
 
 .home-create {
@@ -293,8 +353,9 @@
     background: transparent;
     border: 0;
     color: #1264a3;
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
     cursor: pointer;
 }
 
@@ -310,25 +371,106 @@
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 480px) {
+@media (max-width: 900px) {
+    .home-screen::before {
+        height: 410px;
+    }
+}
+
+@media (max-width: 640px) {
+    .home-screen::before {
+        height: 360px;
+    }
+
     .home-header {
-        padding: 12px 16px;
+        padding: 16px 20px;
     }
 
     .home-hero {
-        padding: 40px 16px 48px;
+        padding: 44px 20px 36px;
+    }
+
+    .home-hero-title {
+        font-size: 34px;
+    }
+
+    .home-hero-subtitle {
+        font-size: 15px;
+    }
+
+    .home-main {
+        padding: 0 16px 48px;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-screen::before {
+        height: 320px;
+        clip-path: ellipse(100% 100% at 50% 0%);
+    }
+
+    .home-header {
+        gap: 10px;
+        padding: 14px 16px;
+    }
+
+    .home-logo {
+        width: 24px;
+        height: 24px;
+    }
+
+    .home-wordmark {
+        font-size: 24px;
+    }
+
+    .home-header-actions {
+        gap: 8px;
+    }
+
+    .home-user-name {
+        max-width: 96px;
+    }
+
+    .home-logout {
+        height: 36px;
+        padding: 0 12px;
+        font-size: 11px;
+        letter-spacing: 0.4px;
+    }
+
+    .home-hero {
+        padding: 36px 16px 30px;
     }
 
     .home-hero-title {
         font-size: 30px;
     }
 
-    .home-main {
-        padding: 8px 16px 48px;
+    .home-card-tabbar {
+        padding: 0 10px;
+    }
+
+    .home-ready {
+        padding: 12px 20px 6px;
+    }
+
+    .home-list {
+        padding: 0 8px;
     }
 
     .home-workspace {
-        padding: 12px 16px;
+        gap: 10px;
+        padding: 10px 8px;
+    }
+
+    .home-workspace-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 20px;
+    }
+
+    .home-card-footer {
+        padding: 18px 20px 20px;
     }
 }
 
@@ -336,7 +478,9 @@
 
     .home-logout,
     .home-workspace,
-    .home-workspace-start {
+    .home-workspace-name,
+    .home-workspace-start,
+    .home-workspace-arrow {
         transition: none;
     }
 }

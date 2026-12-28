@@ -99,12 +99,21 @@ export default function HomeScreen() {
             <main className='home-main'>
                 <section className='home-workspaces'>
                     <h2 className='home-section-title'>
-                        <span className='home-section-icon' aria-hidden='true'>▦</span>
+                        <span className='home-section-icon' aria-hidden='true'>
+                            <svg viewBox='0 0 16 16' width='16' height='16' fill='none' stroke='currentColor' strokeWidth='1.5'>
+                                <rect x='1' y='1' width='5.5' height='5.5' rx='1' />
+                                <rect x='9.5' y='1' width='5.5' height='5.5' rx='1' />
+                                <rect x='1' y='9.5' width='5.5' height='5.5' rx='1' />
+                                <rect x='9.5' y='9.5' width='5.5' height='5.5' rx='1' />
+                            </svg>
+                        </span>
                         Mis espacios de trabajo
                     </h2>
 
                     <div className='home-card'>
-                        <div className='home-card-tab'>Espacios de trabajo</div>
+                        <div className='home-card-tabbar'>
+                            <div className='home-card-tab'>Espacios de trabajo</div>
+                        </div>
 
                         <div className='home-card-body'>
                             {loading && (
