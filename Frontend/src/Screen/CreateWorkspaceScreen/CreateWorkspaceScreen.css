@@ -33,7 +33,24 @@
     color: var(--color-primary-hover);
 }
 
+.create-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.create-user-name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .create-logout {
+    flex-shrink: 0;
     height: 40px;
     padding: 0 16px;
     background-color: var(--color-bg);

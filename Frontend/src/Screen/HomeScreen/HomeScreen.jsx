@@ -25,7 +25,7 @@ function colorDe (id) {
 
 export default function HomeScreen() {
     const navigate = useNavigate()
-    const { access_token, cerrarSesion } = useAuth()
+    const { access_token, user, cerrarSesion } = useAuth()
 
     const [espacios, setEspacios] = useState([])
     const [loading, setLoading] = useState(true)
@@ -81,9 +81,14 @@ export default function HomeScreen() {
                     <SlackLogo className='home-logo' />
                     <span className='home-wordmark'>Slack</span>
                 </span>
-                <button className='home-logout' onClick={handleCerrarSesion}>
-                    Cerrar sesión
-                </button>
+                <div className='home-header-actions'>
+                    {user?.nombre && (
+                        <span className='home-user-name'>{user.nombre}</span>
+                    )}
+                    <button className='home-logout' onClick={handleCerrarSesion}>
+                        Cerrar sesión
+                    </button>
+                </div>
             </header>
 
             <section className='home-hero'>

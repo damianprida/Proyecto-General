@@ -36,8 +36,25 @@
     color: var(--color-primary-hover);
 }
 
+.home-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.home-user-name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 /* Botón secundario (cerrar sesión) */
 .home-logout {
+    flex-shrink: 0;
     height: 40px;
     padding: 0 16px;
     background-color: var(--color-bg);

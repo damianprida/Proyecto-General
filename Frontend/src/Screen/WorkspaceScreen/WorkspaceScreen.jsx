@@ -6,7 +6,7 @@ import './WorkspaceScreen.css'
 export default function WorkspaceScreen() {
     const { workspace_id } = useParams()
     const navigate = useNavigate()
-    const { cerrarSesion } = useAuth()
+    const { user, cerrarSesion } = useAuth()
 
     function handleCerrarSesion() {
         cerrarSesion()
@@ -20,9 +20,14 @@ export default function WorkspaceScreen() {
                     <SlackLogo className='workspace-logo' />
                     <span className='workspace-wordmark'>Slack</span>
                 </span>
-                <button className='workspace-logout' onClick={handleCerrarSesion}>
-                    Cerrar sesión
-                </button>
+                <div className='workspace-header-actions'>
+                    {user?.nombre && (
+                        <span className='workspace-user-name'>{user.nombre}</span>
+                    )}
+                    <button className='workspace-logout' onClick={handleCerrarSesion}>
+                        Cerrar sesión
+                    </button>
+                </div>
             </header>
 
             <main className='workspace-main'>

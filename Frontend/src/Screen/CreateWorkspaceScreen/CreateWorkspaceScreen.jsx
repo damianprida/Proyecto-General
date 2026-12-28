@@ -9,7 +9,7 @@ import './CreateWorkspaceScreen.css'
 
 export default function CreateWorkspaceScreen() {
     const navigate = useNavigate()
-    const { access_token, cerrarSesion } = useAuth()
+    const { access_token, user, cerrarSesion } = useAuth()
     const { formState, onChangeInput } = useForm({
         title: '',
         description: ''
@@ -44,9 +44,14 @@ export default function CreateWorkspaceScreen() {
                     <SlackLogo className='create-logo' />
                     <span className='create-wordmark'>Slack</span>
                 </span>
-                <button className='create-logout' onClick={handleCerrarSesion}>
-                    Cerrar sesión
-                </button>
+                <div className='create-header-actions'>
+                    {user?.nombre && (
+                        <span className='create-user-name'>{user.nombre}</span>
+                    )}
+                    <button className='create-logout' onClick={handleCerrarSesion}>
+                        Cerrar sesión
+                    </button>
+                </div>
             </header>
 
             <main className='create-main'>
