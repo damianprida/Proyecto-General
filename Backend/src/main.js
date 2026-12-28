@@ -23,7 +23,7 @@ app.use('/api/products', productsRouter)
 
 app.use('/api/auth', authRouter)
 
-app.use('/api/workspace', workspaceRouter)
+app.use('/api/workspaces', workspaceRouter)
 
 
 app.use((request, response) => {

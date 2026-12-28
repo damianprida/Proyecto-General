@@ -6,6 +6,8 @@ import ResendVerificationEmailScreen from './Screen/ResendVerificationEmailScree
 import EmailVerifiedScreen from './Screen/EmailVerifiedScreen/EmailVerifiedScreen.jsx'
 import ForgotPasswordScreen from './Screen/ForgotPasswordScreen/ForgotPasswordScreen.jsx'
 import ResetPasswordScreen from './Screen/ResetPasswordScreen/ResetPasswordScreen.jsx'
+import WorkspaceScreen from './Screen/WorkspaceScreen/WorkspaceScreen.jsx'
+import CreateWorkspaceScreen from './Screen/CreateWorkspaceScreen/CreateWorkspaceScreen.jsx'
 import AuthMiddleware from './MiddleWares/AuthMidleeware.jsx'
 
 export default function App() {
@@ -20,6 +22,8 @@ export default function App() {
         <Route path="/reset-password/:resetToken" element={<ResetPasswordScreen />} />
         <Route element={<AuthMiddleware />}>
           <Route path="/home" element={<HomeScreen />} />
+          <Route path="/workspace/:workspace_id" element={<WorkspaceScreen />} />
+          <Route path="/create-workspace" element={<CreateWorkspaceScreen />} />
         </Route>
         {/* Cualquier otra URL: en vez de pantalla en blanco, mandamos al login */}
         <Route path="*" element={<Navigate to="/login" replace />} />

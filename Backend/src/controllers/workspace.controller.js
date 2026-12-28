@@ -1,11 +1,15 @@
 import { crearMembresia } from "../repository/membresia.repository.js"
-import { crearEspacio as crearEspacioRepository } from "../repository/espacioTrabajo.repository.js"
+import {
+    crearEspacio as crearEspacioRepository,
+    obtenerEspaciosDeUsuarioConCantidadMiembros
+} from "../repository/espacioTrabajo.repository.js"
 import ServerError from "../utils/serverError.utils.js"
 import { validarStringRequerido } from "../utils/validation.utils.js"
 
 class WorkspaceController {
     constructor() {
         this.crearEspacio = this.crearEspacio.bind(this)
+        this.listarEspacios = this.listarEspacios.bind(this)
     }
 
     async crearEspacio(request, response) {
@@ -31,6 +35,25 @@ class WorkspaceController {
             message: "Espacio de trabajo creado correctamente",
             data: {
                 espacio: espacioCreado
+            }
+        });
+    }
+
+    /* Lista los espacios de trabajo a los que pertenece el cliente
+        logueado, con la cantidad de miembros de cada uno.
+       Todo sale de una sola query de agregacion */
+    async listarEspacios(request, response) {
+        const espacios_del_usuario = await obtenerEspaciosDeUsuarioConCantidadMiembros(
+            request.user.id
+        )
+
+        return response.status(200).json({
+            ok: true,
+            message: espacios_del_usuario.length === 0
+                ? "No tenes espacios de trabajo todavia"
+                : "Espacios de trabajo obtenidos correctamente",
+            data: {
+                espacios: espacios_del_usuario
             }
         });
     }

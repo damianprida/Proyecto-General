@@ -28,6 +28,12 @@ const membresiaSchema = new mongoose.Schema({
 
 export const MEMBRESIAS_COLLECTION_NAME = 'membresias'
 
+/* Indices que usan las agregaciones de espacios de trabajo:
+   - fk_id_usuario para filtrar las membresias del usuario
+   - fk_id_espacio_trabajo para contar los miembros de cada espacio */
+membresiaSchema.index({ fk_id_usuario: 1 })
+membresiaSchema.index({ fk_id_espacio_trabajo: 1 })
+
 const Membresia = mongoose.model(MEMBRESIAS_COLLECTION_NAME, membresiaSchema)
 
 export default Membresia

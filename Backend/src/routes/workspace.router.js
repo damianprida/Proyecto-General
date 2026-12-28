@@ -10,4 +10,10 @@ workspaceRouter.post(
     workspaceController.crearEspacio
 )
 
+workspaceRouter.get(
+    '/',
+    authMiddleware,
+    workspaceController.listarEspacios
+)
+
 export default workspaceRouter
