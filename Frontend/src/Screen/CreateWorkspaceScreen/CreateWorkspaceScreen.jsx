@@ -10,6 +10,7 @@ import './CreateWorkspaceScreen.css'
 export default function CreateWorkspaceScreen() {
     const navigate = useNavigate()
     const { access_token, user, cerrarSesion } = useAuth()
+    const correoSinVerificar = user?.email_verificado === false
     const { formState, onChangeInput } = useForm({
         title: '',
         description: ''
@@ -61,6 +62,16 @@ export default function CreateWorkspaceScreen() {
                         Dale un nombre a tu nuevo espacio de trabajo.
                     </p>
 
+                    {correoSinVerificar ? (
+                        <div className='create-form'>
+                            <span className='create-alert create-alert--error'>
+                                Tu correo electrónico aún no está verificado. Debes verificarlo con el enlace que te enviamos antes de crear un espacio de trabajo.
+                            </span>
+                            <Link className='create-link create-resend-link' to='/resend-verification-email'>
+                                Reenviar correo de verificación
+                            </Link>
+                        </div>
+                    ) : (
                     <form className='create-form' onSubmit={handleSubmit}>
                         <div className='create-field'>
                             <label className='create-label' htmlFor='title'>Nombre del espacio</label>
@@ -93,6 +104,14 @@ export default function CreateWorkspaceScreen() {
                             error && !loading &&
                             <span className='create-alert create-alert--error'>
                                 Error: {error}
+                                {error.toLowerCase().includes('verificar tu correo') && (
+                                    <>
+                                        {' '}
+                                        <Link className='create-link' to='/resend-verification-email'>
+                                            Reenviar correo de verificación
+                                        </Link>
+                                    </>
+                                )}
                             </span>
                         }
 
@@ -102,6 +121,7 @@ export default function CreateWorkspaceScreen() {
                                 : <button className='create-button' type='submit'>Crear espacio</button>
                         }
                     </form>
+                    )}
 
                     <p className='create-footer'>
                         <Link className='create-link' to='/home'>Cancelar</Link>

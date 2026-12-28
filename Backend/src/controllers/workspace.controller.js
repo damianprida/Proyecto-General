@@ -3,6 +3,7 @@ import {
     crearEspacio as crearEspacioRepository,
     obtenerEspaciosDeUsuarioConCantidadMiembros
 } from "../repository/espacioTrabajo.repository.js"
+import { buscarUsuarioPorId } from "../repository/user.repository.js"
 import ServerError from "../utils/serverError.utils.js"
 import { validarStringRequerido } from "../utils/validation.utils.js"
 
@@ -14,6 +15,20 @@ class WorkspaceController {
 
     async crearEspacio(request, response) {
         const { title, description } = request.body || {};
+
+        /* Solo un usuario con el correo verificado (a traves del enlace
+           enviado por email) puede crear espacios de trabajo. Se consulta
+           la base y no el token para reflejar el estado actual del usuario. */
+        const usuario = await buscarUsuarioPorId(request.user.id)
+        if (!usuario) {
+            throw new ServerError("Usuario no encontrado", 404)
+        }
+        if (!usuario.email_verificado) {
+            throw new ServerError(
+                "Debes verificar tu correo electrónico antes de crear un espacio de trabajo",
+                403
+            )
+        }
 
         if (!validarStringRequerido(title)) {
             throw new ServerError("El campo title es requerido", 400)

@@ -27,7 +27,8 @@ function leerSesionGuardada (){
         user: {
             id: datos.id,
             nombre: datos.nombre,
-            email: datos.email
+            email: datos.email,
+            email_verificado: datos.email_verificado
         }
     }
 }
@@ -46,7 +47,12 @@ export function AuthContextProvider ({children}){
         setSesion({
             access_token,
             user: datos
-                ? { id: datos.id, nombre: datos.nombre, email: datos.email }
+                ? {
+                    id: datos.id,
+                    nombre: datos.nombre,
+                    email: datos.email,
+                    email_verificado: datos.email_verificado
+                }
                 : null
         })
     }, [])

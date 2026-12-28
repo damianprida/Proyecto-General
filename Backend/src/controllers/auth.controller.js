@@ -90,6 +90,7 @@ class AuthController {
             email: usuario.email,
             nombre: usuario.nombre,
             fecha_creacion: usuario.fecha_creacion,
+            email_verificado: usuario.email_verificado,
             id: usuario._id
         }
 
@@ -118,14 +119,27 @@ class AuthController {
             throw new ServerError("Token de verificacion invalido o expirado", 400)
         }
 
-        const usuario_actualizado = await actualizarUsuarioPorId(
-            datos_verificacion.id,
-            { email_verificado: true }
-        )
+        // Un token de otro tipo (por ejemplo, recuperacion) no sirve para
+        // verificar el correo. Se admite sin `tipo` por enlaces ya enviados
+        // antes de agregar el claim, siempre que coincida con el guardado.
+        if (datos_verificacion.tipo && datos_verificacion.tipo !== "verificacion") {
+            throw new ServerError("Token de verificacion invalido o expirado", 400)
+        }
 
-        if (!usuario_actualizado) {
+        const usuario = await buscarUsuarioPorId(datos_verificacion.id)
+        if (!usuario) {
             throw new ServerError("Usuario no encontrado", 404)
         }
+
+        // Tiene que ser el ultimo enlace enviado por email al usuario
+        if (!usuario.token_verificacion || usuario.token_verificacion !== token) {
+            throw new ServerError("El enlace de verificacion no es valido o fue reemplazado por uno mas reciente", 400)
+        }
+
+        await actualizarUsuarioPorId(
+            usuario._id,
+            { email_verificado: true }
+        )
 
         return response.status(200).json({
             ok: true,

@@ -169,6 +169,11 @@
     border: 1px solid rgba(224, 30, 90, 0.25);
 }
 
+.create-resend-link {
+    justify-self: start;
+    font-size: 15px;
+}
+
 .create-button {
     width: 100%;
     height: var(--control-height);

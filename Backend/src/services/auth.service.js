@@ -22,7 +22,8 @@ export function generarTokenDeVerificacion(usuario) {
     return jwt.sign(
         {
             email: usuario.email,
-            id: usuario._id
+            id: usuario._id,
+            tipo: "verificacion"
         },
         ENVIRONMENT.JWT_SECRET_KEY,
         { expiresIn: '24h' }

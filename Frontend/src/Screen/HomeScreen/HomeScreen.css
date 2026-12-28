@@ -169,6 +169,38 @@
     line-height: 1;
 }
 
+/* Aviso de correo sin verificar */
+
+.home-verify-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background-color: #fff4d6;
+    border: 1px solid #e0b44a;
+    border-radius: 8px;
+    color: #4a3a0a;
+}
+
+.home-verify-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.home-verify-link {
+    font-size: 14px;
+    font-weight: var(--font-weight-bold);
+    color: #1264a3;
+}
+
+.home-verify-link:hover {
+    text-decoration: underline;
+}
+
 /* Tarjeta blanca con la lista */
 
 .home-card {
@@ -359,8 +391,14 @@
     cursor: pointer;
 }
 
-.home-create:hover {
+.home-create:hover:not(:disabled) {
     text-decoration: underline;
+}
+
+.home-create:disabled {
+    color: #868686;
+    cursor: not-allowed;
+    text-decoration: none;
 }
 
 .home-create:focus-visible {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import useAuth from '../../hooks/useAuth'
 import { obtenerMisEspacios } from '../../services/workspaceService'
 import SlackLogo from '../../Components/SlackLogo.jsx'
@@ -26,6 +26,7 @@ function colorDe (id) {
 export default function HomeScreen() {
     const navigate = useNavigate()
     const { access_token, user, cerrarSesion } = useAuth()
+    const correoSinVerificar = user?.email_verificado === false
 
     const [espacios, setEspacios] = useState([])
     const [loading, setLoading] = useState(true)
@@ -110,6 +111,17 @@ export default function HomeScreen() {
                         Mis espacios de trabajo
                     </h2>
 
+                    {correoSinVerificar && (
+                        <div className='home-verify-notice' role='status'>
+                            <p className='home-verify-text'>
+                                Tu correo electrónico aún no está verificado. Verifícalo con el enlace que te enviamos para poder crear espacios de trabajo.
+                            </p>
+                            <Link className='home-verify-link' to='/resend-verification-email'>
+                                Reenviar correo de verificación
+                            </Link>
+                        </div>
+                    )}
+
                     <div className='home-card'>
                         <div className='home-card-tabbar'>
                             <div className='home-card-tab'>Espacios de trabajo</div>
@@ -178,6 +190,8 @@ export default function HomeScreen() {
                             <button
                                 className='home-create'
                                 onClick={() => navigate('/create-workspace')}
+                                disabled={correoSinVerificar}
+                                title={correoSinVerificar ? 'Verifica tu correo electrónico para crear espacios de trabajo' : undefined}
                             >
                                 Crear nuevos espacios
                             </button>
