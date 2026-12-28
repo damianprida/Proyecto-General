@@ -1,9 +1,10 @@
 {
-  "name": "clase09-db-nosql",
+  "name": "clase-9-db_nosql",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "./src/main.js",
   "scripts": {
-    "dev": "node --watch --watch-path=./src ./src/main.js",
+    "start": "node ./src/main.js",
+    "dev": "node --watch ./src/main.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
