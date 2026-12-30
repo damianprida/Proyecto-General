@@ -1,8 +1,8 @@
-const URL_BACKEND = 'http://localhost:8080'
+import ENVIRONMENT from "../Config/environment"
 
-/* Hace el fetch y devuelve el JSON del backend.
-   Si no hay conexion o el servidor responde algo que no es JSON,
-   lanzamos un Error con un mensaje claro (useRequest lo captura). */
+const URL_BACKEND = ENVIRONMENT.URL_BACKEND
+
+
 async function pedirJSON (path, opciones) {
     let response
 

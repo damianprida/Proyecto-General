@@ -7,10 +7,6 @@ import SlackLogo from '../../Components/SlackLogo.jsx'
 import PasswordInput from '../../Components/PasswordInput.jsx'
 import './ResetPasswordScreen.css'
 
-/* Pantalla a la que lleva el boton del correo de recuperacion
-   (el backend arma el enlace /reset-password/:reset-token).
-   Tiene el formulario de la contraseña nueva y, cuando el backend
-   responde ok, espera 3 segundos y manda al login. */
 export default function ResetPasswordScreen() {
     const { resetToken } = useParams()
 

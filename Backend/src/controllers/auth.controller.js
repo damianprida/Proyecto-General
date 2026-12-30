@@ -43,7 +43,6 @@ class AuthController {
         const contraseniaEncriptada = await bcrypt.hash(password, 12)
         const usuarioCreado = await crearUsuario(nombreNormalizado, emailNormalizado, contraseniaEncriptada)
 
-        // El envio no bloquea la respuesta: si falla, el usuario igual queda creado
         enviarEmailDeVerificacion(usuarioCreado).catch(error => {
             console.log("ERROR AL ENVIAR EL MAIL DE VERIFICACION", error.message)
         })
@@ -119,9 +118,6 @@ class AuthController {
             throw new ServerError("Token de verificacion invalido o expirado", 400)
         }
 
-        // Un token de otro tipo (por ejemplo, recuperacion) no sirve para
-        // verificar el correo. Se admite sin `tipo` por enlaces ya enviados
-        // antes de agregar el claim, siempre que coincida con el guardado.
         if (datos_verificacion.tipo && datos_verificacion.tipo !== "verificacion") {
             throw new ServerError("Token de verificacion invalido o expirado", 400)
         }
@@ -131,7 +127,6 @@ class AuthController {
             throw new ServerError("Usuario no encontrado", 404)
         }
 
-        // Tiene que ser el ultimo enlace enviado por email al usuario
         if (!usuario.token_verificacion || usuario.token_verificacion !== token) {
             throw new ServerError("El enlace de verificacion no es valido o fue reemplazado por uno mas reciente", 400)
         }
@@ -147,9 +142,6 @@ class AuthController {
         })
     }
 
-    /* Reenvia el mail de verificacion a un usuario que todavía no verifico su correo.
-        Si el email no existe o ya esta verificado, responde exactamente lo mismo
-       para no revelar si esa direccion esta registrada en la plataforma */
     async resendVerificationEmail(request, response) {
         const { email } = request.body || {}
 
@@ -164,8 +156,6 @@ class AuthController {
         const usuario = await buscarUsuarioPorEmail(emailNormalizado)
 
         if (usuario && !usuario.email_verificado) {
-            // El envio no bloquea la respuesta: el usuario recibe el mismo mensaje
-            // aunque el mailero falle
             await enviarEmailDeVerificacion(usuario).catch(error => {
                 console.log("ERROR AL ENVIAR EL MAIL DE VERIFICACION", error.message)
             })
@@ -177,10 +167,6 @@ class AuthController {
         })
     }
 
-    /* Recupero de contraseña paso 1: recibe el mail, valida y manda el
-       correo con el enlace para crear una contraseña nueva.
-       Siempre responde 200 con el mismo mensaje, exista o no ese mail
-       en la base, para no revelar que direcciones estan registradas */
     async forgotPassword(request, response) {
         const { email } = request.body || {}
 
@@ -195,8 +181,6 @@ class AuthController {
         const usuario = await buscarUsuarioPorEmail(emailNormalizado)
 
         if (usuario) {
-            // El envio no bloquea la respuesta: el usuario recibe el mismo
-            // mensaje aunque el mailero falle
             await enviarEmailDeRecuperacion(usuario).catch(error => {
                 console.log("ERROR AL ENVIAR EL MAIL DE RECUPERACION", error.message)
             })
@@ -208,8 +192,6 @@ class AuthController {
         })
     }
 
-    /* Recupero de contraseña paso 2: recibe el token de la URL y la
-       contraseña nueva en el body, y actualiza el password del usuario */
     async resetPassword(request, response) {
         const { resetToken } = request.params
         const { password } = request.body || {}
@@ -221,7 +203,6 @@ class AuthController {
             throw new ServerError("La contraseña debe tener al menos 8 caracteres", 400)
         }
 
-        // jwt.verify valida la firma y el vencimiento (lanza si expiró)
         let datos_recuperacion
         try {
             datos_recuperacion = jwt.verify(resetToken, ENVIRONMENT.JWT_SECRET_KEY)
@@ -229,7 +210,6 @@ class AuthController {
             throw new ServerError("El enlace de recuperación es inválido o expiró", 400)
         }
 
-        // Un token de verificacion de correo no sirve para cambiar la contraseña
         if (datos_recuperacion.tipo !== "recuperacion") {
             throw new ServerError("El enlace de recuperación es inválido", 400)
         }
@@ -239,15 +219,12 @@ class AuthController {
             throw new ServerError("Usuario no encontrado", 404)
         }
 
-        // Uso unico: el token tiene que seguir siendo el vigente en el usuario
-        // (jwt.verify solo chequea firma y vencimiento, no si ya se uso)
         if (!usuario.token_recuperacion || usuario.token_recuperacion !== resetToken) {
             throw new ServerError("El enlace de recuperación ya fue usado o no es válido", 400)
         }
 
         const contraseniaEncriptada = await bcrypt.hash(password, 12)
 
-        // Se limpia el token: el enlace solo puede usarse una vez
         await actualizarUsuarioPorId(usuario._id, {
             password: contraseniaEncriptada,
             token_recuperacion: null

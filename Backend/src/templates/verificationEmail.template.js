@@ -1,14 +1,6 @@
 import { fileURLToPath } from "node:url"
 import path from "node:path"
 
-/* Template del mail de verificacion de correo.
-   Estilo inspirado en las pantallas de auth del Frontend (index.css):
-   misma paleta (aubergine #611f69, texto #181818, muted #616061),
-   misma tipografia, mismo radio de boton (4px) y misma altura de control (48px).
-   El logo viaja como adjunto inline (Content-ID) y el HTML lo referencia
-   con src="cid:...": los clientes de mail (Gmail, Outlook, etc.) bloquean
-   las imagenes embebidas como data URI, pero muestran los adjuntos inline. */
-
 const RUTA_LOGO = path.join(
     path.dirname(fileURLToPath(import.meta.url)),
     "assets",
@@ -17,7 +9,6 @@ const RUTA_LOGO = path.join(
 
 export const ASUNTO_EMAIL_VERIFICACION = "Confirma tu correo electrónico para activar tu cuenta"
 
-/* Attachment del logo, para usarlo en mailerTransport.sendMail({ attachments }) */
 export const CID_LOGO = "slack-logo@proyectogeneral"
 
 export const ADJUNTO_LOGO = {
@@ -28,7 +19,6 @@ export const ADJUNTO_LOGO = {
     contentDisposition: "inline"
 }
 
-/* Escapa HTML: el nombre viene del registro y viaja al cuerpo del mail */
 function escaparHtml(texto) {
     return String(texto)
         .replace(/&/g, "&amp;")
@@ -154,7 +144,6 @@ export function plantillaEmailVerificacion({ nombre, enlace }) {
 </html>`
 }
 
-/* Version en texto plano, por si el cliente no muestra el HTML */
 export function textoEmailVerificacion({ nombre, enlace }) {
     const saludo = nombre ? `Hola ${nombre},` : "Hola,"
 

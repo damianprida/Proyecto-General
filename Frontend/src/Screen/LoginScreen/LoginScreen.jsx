@@ -23,7 +23,6 @@ export default function LoginScreen() {
         sendRequest(() => login(formState.email, formState.password))
     }
 
-    // Cuando el backend responde con ok, guardamos el token y vamos al home
     useEffect(() => {
         if (!response || !response.ok) return
 

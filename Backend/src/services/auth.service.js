@@ -14,10 +14,6 @@ import {
 } from "../templates/resetPasswordEmail.template.js"
 import jwt from 'jsonwebtoken'
 
-/* Servicio de autenticacion: concentra la logica de generar y enviar
-   el mail de verificacion, para re-utilizarla desde register y desde
-   el reenvio de la verificacion (POST /api/auth/resend-verification-email) */
-
 export function generarTokenDeVerificacion(usuario) {
     return jwt.sign(
         {
@@ -30,15 +26,11 @@ export function generarTokenDeVerificacion(usuario) {
     )
 }
 
-/* El enlace del mail apunta al FRONTEND (/email-verified/:verification-token),
-   donde una pantalla valida el token contra el backend y muestra el resultado */
 export function construirEnlaceDeVerificacion(token_de_verificacion) {
     const url_frontend = ENVIRONMENT.URL_FRONTEND || ENVIRONMENT.URL_BACKEND
     return `${url_frontend}/email-verified/${token_de_verificacion}`
 }
 
-/* Genera un token nuevo, lo guarda en el usuario y reenvia el correo
-   con el enlace de verificacion */
 export async function enviarEmailDeVerificacion(usuario) {
     const token_de_verificacion = generarTokenDeVerificacion(usuario)
 
@@ -61,15 +53,10 @@ export async function enviarEmailDeVerificacion(usuario) {
             nombre: usuario.nombre,
             enlace: enlace_de_verificacion
         }),
-        // El logo se adjunta inline y el HTML lo referencia con cid
         attachments: [ADJUNTO_LOGO]
     })
 }
 
-/* --- Recuperacion de contraseña --- */
-
-/* Token distinto del de verificacion: lleva el claim `tipo` para que
-   uno no pueda usarse como el otro, y vive solo 30 minutos */
 export function generarTokenDeRecuperacion(usuario) {
     return jwt.sign(
         {
@@ -82,15 +69,11 @@ export function generarTokenDeRecuperacion(usuario) {
     )
 }
 
-/* El enlace del mail apunta al FRONTEND (/reset-password/:reset-token),
-   pantalla con el formulario de la contraseña nueva */
 export function construirEnlaceDeRecuperacion(token_de_recuperacion) {
     const url_frontend = ENVIRONMENT.URL_FRONTEND || ENVIRONMENT.URL_BACKEND
     return `${url_frontend}/reset-password/${token_de_recuperacion}`
 }
 
-/* Guarda el token en el usuario y envia el correo con el enlace
-   para crear una contraseña nueva */
 export async function enviarEmailDeRecuperacion(usuario) {
     const token_de_recuperacion = generarTokenDeRecuperacion(usuario)
 

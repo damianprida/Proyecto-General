@@ -5,9 +5,6 @@ import { forgotPassword } from '../../services/authService'
 import SlackLogo from '../../Components/SlackLogo.jsx'
 import './ForgotPasswordScreen.css'
 
-/* Pantalla de inicio del recupero de contraseña (/forgot-password):
-   pide el mail del usuario y le dispara al backend el envio del
-   correo con el enlace para crear una contraseña nueva */
 export default function ForgotPasswordScreen() {
     const { formState, onChangeInput } = useForm({
         email: ''

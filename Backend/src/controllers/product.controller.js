@@ -18,15 +18,11 @@ class ProductController {
     }
 
     async listarProductos(request, response) {
-        /* 
-        filtros: max_price, min_price, search_term
-        */
         const { search_term, min_price, max_price } = request.query
 
         const hayMinPrice = min_price !== undefined && min_price !== ''
         const hayMaxPrice = max_price !== undefined && max_price !== ''
 
-        /* Si hay precio minimo, debe ser un numero positivo */
         if (hayMinPrice && (isNaN(min_price) || Number(min_price) < 0)) {
             throw new ServerError('min_price debe ser un numero positivo', 400)
         }
@@ -39,9 +35,6 @@ class ProductController {
             throw new ServerError('min_price debe ser un numero menor a max_price', 400)
         }
 
-        /* Armamos los filtros en el formato que espera el repository:
-           numeros (no strings crudos de la query) y sin campos vacios.
-           Si mandamos max_price = '' el repository haria price <= 0 y no devolveria nada */
         const filtros = {}
         if (hayMinPrice) filtros.min_price = Number(min_price)
         if (hayMaxPrice) filtros.max_price = Number(max_price)

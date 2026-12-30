@@ -15,10 +15,6 @@ class WorkspaceController {
 
     async crearEspacio(request, response) {
         const { title, description } = request.body || {};
-
-        /* Solo un usuario con el correo verificado (a traves del enlace
-           enviado por email) puede crear espacios de trabajo. Se consulta
-           la base y no el token para reflejar el estado actual del usuario. */
         const usuario = await buscarUsuarioPorId(request.user.id)
         if (!usuario) {
             throw new ServerError("Usuario no encontrado", 404)
@@ -54,9 +50,6 @@ class WorkspaceController {
         });
     }
 
-    /* Lista los espacios de trabajo a los que pertenece el cliente
-        logueado, con la cantidad de miembros de cada uno.
-       Todo sale de una sola query de agregacion */
     async listarEspacios(request, response) {
         const espacios_del_usuario = await obtenerEspaciosDeUsuarioConCantidadMiembros(
             request.user.id

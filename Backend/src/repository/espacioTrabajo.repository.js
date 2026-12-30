@@ -33,10 +33,6 @@ export async function buscarEspaciosPorIds(ids_espacios){
     return await EspacioTrabajo.find({ _id: { $in: ids_espacios } })
 }
 
-/* Una sola query de agregacion: los espacios de trabajo a los que
-   pertenece el usuario, con la cantidad de miembros de cada uno.
-   El conteo de membresias lo hace la base de datos ($lookup + $count),
-   asi no hay que trae las membresias y contarlas desde la aplicacion. */
 export async function obtenerEspaciosDeUsuarioConCantidadMiembros(id_usuario){
     const coleccion_espacios = EspacioTrabajo.collection.name
     const coleccion_membresias = Membresia.collection.name
@@ -45,7 +41,6 @@ export async function obtenerEspaciosDeUsuarioConCantidadMiembros(id_usuario){
     const usuario_object_id = new mongoose.Types.ObjectId(String(id_usuario))
 
     return await Membresia.aggregate([
-        /* 1) membresias del usuario -> espacios a los que pertenece */
         {
             $match: {
                 fk_id_usuario: usuario_object_id
@@ -54,11 +49,10 @@ export async function obtenerEspaciosDeUsuarioConCantidadMiembros(id_usuario){
         {
             $group: {
                 _id: '$fk_id_espacio_trabajo',
-                /* rol que tengo yo en ese espacio */
                 rol: { $first: '$rol' }
             }
         },
-        /* 2) por cada espacio, la db cuenta todas sus membresias */
+
         {
             $lookup: {
                 from: coleccion_membresias,
@@ -79,7 +73,7 @@ export async function obtenerEspaciosDeUsuarioConCantidadMiembros(id_usuario){
                 cantidad_miembros: { $ifNull: [{ $first: '$conteo_miembros.total' }, 0] }
             }
         },
-        /* 3) datos del espacio de trabajo */
+
         {
             $lookup: {
                 from: coleccion_espacios,

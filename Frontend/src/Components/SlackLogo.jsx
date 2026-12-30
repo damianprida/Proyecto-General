@@ -1,5 +1,3 @@
-/* Logo oficial de Slack (4 colores), usado en las pantallas de auth y home.
-   Va como componente para no duplicar el SVG en cada screen. */
 
 export default function SlackLogo({ className }) {
     return (

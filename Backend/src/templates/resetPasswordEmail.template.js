@@ -1,9 +1,5 @@
 import { CID_LOGO } from "./verificationEmail.template.js"
 
-/* Template del mail de recuperacion de contraseña.
-   Mismas decisiones de estilo que verificationEmail.template.js:
-   misma paleta, misma tipografia y el logo viajando como adjunto
-   inline (cid) porque los clientes de mail bloquean los data URI. */
 
 export const ASUNTO_EMAIL_RECUPERACION = "Restablece tu contraseña de Slack"
 
@@ -132,7 +128,6 @@ export function plantillaEmailRecuperacion({ nombre, enlace }) {
 </html>`
 }
 
-/* Version en texto plano, por si el cliente no muestra el HTML */
 export function textoEmailRecuperacion({ nombre, enlace }) {
     const saludo = nombre ? `Hola ${nombre},` : "Hola,"
 

@@ -5,25 +5,18 @@ import { verifyEmail } from '../../services/authService'
 import SlackLogo from '../../Components/SlackLogo.jsx'
 import './EmailVerifiedScreen.css'
 
-/* Pantalla a la que lleva el boton del correo de verificacion
-   (el backend arma el enlace /email-verified/:verification-token).
-   Al montarse, valida el token contra el backend y muestra la respuesta. */
 export default function EmailVerifiedScreen() {
     const { verificationToken } = useParams()
     const { loading, response, error, sendRequest } = useRequest()
 
-    // Evita doble fetch en StrictMode (la verificacion es idempotente,
-    // pero asi solo disparamos una request)
     const yaPidio = useRef(false)
 
     useEffect(() => {
         if (yaPidio.current) return
         yaPidio.current = true
         sendRequest(() => verifyEmail(verificationToken))
-    }, [verificationToken]) // eslint-disable-line react-hooks/exhaustive-deps
+    }, [verificationToken])
 
-    // loading arranca en false, asi que hasta que no haya respuesta ni error
-    // seguimos en "verificando" (evita un flash de tarjeta vacia al montar)
     const verificando = loading || (!response && !error)
 
     return (

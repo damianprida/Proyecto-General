@@ -1,6 +1,5 @@
 const URL_BACKEND = 'http://localhost:8080'
 
-/* Hace el fetch al backend y devuelve el JSON (mismo criterio que authService) */
 async function pedirJSON (path, opciones) {
     let response
 
@@ -19,8 +18,6 @@ async function pedirJSON (path, opciones) {
     }
 }
 
-/* GET /api/workspaces -> espacios de trabajo del usuario logueado
-   con la cantidad de miembros de cada uno */
 export async function obtenerMisEspacios (access_token) {
     return pedirJSON(
         '/api/workspaces',
@@ -33,7 +30,6 @@ export async function obtenerMisEspacios (access_token) {
     )
 }
 
-/* POST /api/workspaces -> crea un espacio de trabajo */
 export async function crearEspacio (title, description, access_token) {
     return pedirJSON(
         '/api/workspaces',

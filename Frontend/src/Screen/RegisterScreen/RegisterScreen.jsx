@@ -26,8 +26,7 @@ export default function RegisterScreen() {
             }
         )
     }
-    // El timer vive en un useEffect: se crea una sola vez por respuesta
-    // y se limpia si el componente se desmonta antes de tiempo
+
     useEffect(() => {
         if (!response || !response.ok) return
 

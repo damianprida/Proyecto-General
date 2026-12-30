@@ -31,7 +31,6 @@ export default function CreateWorkspaceScreen() {
         ))
     }
 
-    // Cuando el backend responde con ok, volvemos a la lista de espacios
     useEffect(() => {
         if (!response || !response.ok) return
 

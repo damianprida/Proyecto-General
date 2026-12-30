@@ -1,10 +1,6 @@
 import { useState } from 'react'
 import './PasswordInput.css'
 
-/* Input de contraseña con el "ojito" tipico para mostrar/ocultar el valor.
-   Se usa en LoginScreen, RegisterScreen y ResetPasswordScreen para no
-   duplicar el estado de visibilidad en cada pantalla.
-   El boton es type="button" para que no dispare el submit del formulario. */
 
 const ICON_OJO_ABIERTO = (
     <svg viewBox="0 0 24 24" width='20' height='20' aria-hidden='true' focusable='false'>

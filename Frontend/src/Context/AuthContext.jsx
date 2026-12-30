@@ -1,6 +1,4 @@
-// El contexto y el provider viven en el mismo archivo a proposito:
-// useAuth importa el contexto desde aqui
-/* eslint-disable react-refresh/only-export-components */
+
 import { createContext, useState, useCallback, useMemo } from "react"
 import { decodificarToken } from "../Utils/tokenUtils"
 
@@ -36,9 +34,6 @@ function leerSesionGuardada (){
 export function AuthContextProvider ({children}){
     const [sesion, setSesion] = useState(leerSesionGuardada)
 
-    /* useCallback: si estas funciones se recrearan en cada render, cualquier
-       useEffect que dependa de ellas se dispararia en bucle infinito
-       (React: "Maximum update depth exceeded") */
     const iniciarSesion = useCallback((access_token) => {
         localStorage.setItem(ACCESS_TOKEN_NOMBRE, access_token)
 

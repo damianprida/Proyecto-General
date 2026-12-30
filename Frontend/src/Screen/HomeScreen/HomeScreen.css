@@ -1,7 +1,3 @@
-/* =========================================================
-   Home — inspirado en la landing de Slack (home-slack.png)
-   Fondo aubergine #481a54 con curva inferior y contenido blanco
-   ========================================================= */
 
 .home-screen {
     position: relative;
@@ -12,7 +8,6 @@
     background-color: #ffffff;
 }
 
-/* Banda aubergine superior con la curva inferior tipo Slack */
 .home-screen::before {
     content: '';
     position: absolute;
@@ -26,7 +21,6 @@
     pointer-events: none;
 }
 
-/* ---------- Header (sobre el aubergine) ---------- */
 
 .home-header {
     position: relative;
@@ -76,7 +70,6 @@
     white-space: nowrap;
 }
 
-/* Botón secundario (cerrar sesión), estilo contorno claro como en Slack */
 .home-logout {
     flex-shrink: 0;
     height: 40px;
@@ -108,7 +101,6 @@
     box-shadow: 0 0 0 2px #481a54, 0 0 0 4px #ffffff;
 }
 
-/* ---------- Saludo ---------- */
 
 .home-hero {
     position: relative;
@@ -134,7 +126,6 @@
     color: #ffffff;
 }
 
-/* ---------- Sección de espacios ---------- */
 
 .home-main {
     position: relative;
@@ -169,7 +160,6 @@
     line-height: 1;
 }
 
-/* Aviso de correo sin verificar */
 
 .home-verify-notice {
     display: flex;
@@ -201,7 +191,6 @@
     text-decoration: underline;
 }
 
-/* Tarjeta blanca con la lista */
 
 .home-card {
     background-color: #ffffff;
@@ -251,7 +240,6 @@
     text-align: center;
 }
 
-/* Filas */
 
 .home-list {
     list-style: none;
@@ -340,8 +328,6 @@
     color: #1264a3;
 }
 
-/* "Iniciar" aparece al pasar el mouse o enfocar; el espacio se reserva
-   para que la flecha quede siempre alineada a la derecha */
 .home-workspace-start {
     color: #1264a3;
     opacity: 0;
@@ -370,7 +356,6 @@
     color: #1264a3;
 }
 
-/* Pie de la tarjeta */
 
 .home-card-footer {
     display: flex;
@@ -407,7 +392,6 @@
     border-radius: 2px;
 }
 
-/* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
     .home-screen::before {
