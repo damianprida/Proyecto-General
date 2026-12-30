@@ -1,4 +1,6 @@
-const URL_BACKEND = 'http://localhost:8080'
+import ENVIRONMENT from "../Config/environment"
+
+const URL_BACKEND = ENVIRONMENT.URL_BACKEND
 
 async function pedirJSON (path, opciones) {
     let response
